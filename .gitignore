@@ -5,3 +5,7 @@ archived/
 __pycache__/
 data/*.tmp*
 .pytest_cache/
+# Fichiers personnels, gardés en local seulement
+CLAUDE.md
+*.ipynb
+DICTIONNAIRE_DONNEES.md

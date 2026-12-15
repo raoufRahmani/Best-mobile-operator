@@ -132,8 +132,6 @@ Toutes les données sont ouvertes, et elles sont récupérées automatiquement v
 
 `pipeline/` et `webapp/` ont chacun leur README, qui détaille leurs fichiers. L'appli recharge les données toute seule quand le pipeline les met à jour.
 
-Pour comprendre les données : [`01_exploration.ipynb`](01_exploration.ipynb) (la première exploration, faite avant d'écrire `clean.py`) et [`DICTIONNAIRE_DONNEES.md`](DICTIONNAIRE_DONNEES.md) (chaque source, colonne et code, et le détail du score).
-
 ---
 
 ## Périmètre
