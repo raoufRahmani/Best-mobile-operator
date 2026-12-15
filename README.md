@@ -11,8 +11,8 @@ Elle ne se base pas sur la pub des opérateurs, mais sur des données publiques 
 ## Table des matières
 
 1. [Lancer l'appli](#lancer-lappli)
-   - [Avec Docker](#a-avec-docker)
-   - [Sans Docker](#b-sans-docker)
+   - [Sans Docker](#a-sans-docker)
+   - [Avec Docker](#b-avec-docker)
 2. [Tests, CI/CD et supervision](#tests-cicd-et-supervision)
 3. [Comment ça marche](#comment-ça-marche)
 4. [Les données](#les-données)
@@ -24,19 +24,15 @@ Elle ne se base pas sur la pub des opérateurs, mais sur des données publiques 
 
 ## Lancer l'appli
 
-### A. Avec Docker
+### A. Sans Docker
 
-Il faut juste [Docker Desktop](https://www.docker.com/products/docker-desktop/) installé et lancé.
+/!\ AVANT il faut Git et **[uv](https://docs.astral.sh/uv/)**, l'outil qui gère l'environnement Python du projet. Pas besoin d'installer Python car uv télécharge lui-même Python 3.14 s'il manque.
 
-```bash
-docker run -p 8501:8501 -v bmo_data:/app/data raoufrhm/best-mobile-operator:latest
-```
-
-Puis ouvrir **http://localhost:8501**.
-
-Les données préparées (~27 Mo) sont incluses dans l'image. Le volume `bmo_data` garde les mises à jour du pipeline d'un lancement à l'autre.
-
-### B. Sans Docker
+| Système | Où taper les commandes | Installer uv |
+|---|---|---|
+| Windows | **Git Bash** (installé avec [Git](https://git-scm.com)), pas PowerShell | Dans PowerShell, une fois : `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` |
+| Mac | Terminal | `curl -LsSf https://astral.sh/uv/install.sh \| sh` (ou `brew install uv`) |
+| Linux (Ubuntu, Debian) | Terminal | `curl -LsSf https://astral.sh/uv/install.sh \| sh`, et `sudo apt install git curl unzip` |
 
 ```bash
 git clone https://github.com/raoufRahmani/Best-mobile-operator.git
@@ -47,15 +43,19 @@ bash run.sh         # lance l'appli + le pipeline
 
 La page s'ouvre toute seule dans le navigateur (**http://localhost:8501**). Sur un serveur sans écran, elle ne s'ouvre pas, il faut aller soi-même sur `http://<adresse du serveur>:8501`.
 
-/!\ AVANT il faut Git et **[uv](https://docs.astral.sh/uv/)**, l'outil qui gère l'environnement Python du projet. Pas besoin d'installer Python car uv télécharge lui-même Python 3.14 s'il manque.
-
-| Système | Où taper les commandes | Installer uv |
-|---|---|---|
-| Windows | **Git Bash** (installé avec [Git](https://git-scm.com)), pas PowerShell | Dans PowerShell, une fois : `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` |
-| Mac | Terminal | `curl -LsSf https://astral.sh/uv/install.sh \| sh` (ou `brew install uv`) |
-| Linux (Ubuntu, Debian) | Terminal | `curl -LsSf https://astral.sh/uv/install.sh \| sh`, et `sudo apt install git curl unzip` |
-
 Port déjà utilisé ? `PORT=8600 bash run.sh`.
+
+### B. Avec Docker
+
+Il faut juste [Docker Desktop](https://www.docker.com/products/docker-desktop/) installé et lancé.
+
+```bash
+docker run -p 8501:8501 -v bmo_data:/app/data raoufrhm/best-mobile-operator:latest
+```
+
+Puis ouvrir **http://localhost:8501**.
+
+Les données préparées (~27 Mo) sont incluses dans l'image. Le volume `bmo_data` garde les mises à jour du pipeline d'un lancement à l'autre.
 
 ---
 
