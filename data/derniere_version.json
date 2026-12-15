@@ -1,6 +1,6 @@
 {
-  "anfr": "https://static.data.gouv.fr/resources/donnees-sur-les-installations-radioelectriques-de-plus-de-5-watts-1/20261106-083007/20261031-export-etalab-data.zip https://static.data.gouv.fr/resources/donnees-sur-les-installations-radioelectriques-de-plus-de-5-watts-1/20261106-083015/20261031-export-etalab-ref.zip",
-  "anfr_mois": "novembre 2026",
+  "anfr": "https://static.data.gouv.fr/resources/donnees-sur-les-installations-radioelectriques-de-plus-de-5-watts-1/f4d6bd69-9cef-497f-9440-9d18ff4288b2/20261206-083005/20261130-export-etalab-data.zip https://static.data.gouv.fr/resources/donnees-sur-les-installations-radioelectriques-de-plus-de-5-watts-1/9e82bad5-a5ce-45e9-9a9b-476c4cc65c10/20261206-083024/20261130-export-etalab-ref.zip",
+  "anfr_mois": "décembre 2026",
   "arcep": "https://data.arcep.fr/mobile/mesures_qualite_arcep/2026/Metropole/2026_QoS_Metropole_data_habitations.csv",
   "couverture": [
     "https://data.arcep.fr/mobile/couvertures_theoriques/last/Metropole/00_Metropole/2026_T2_couv_Metropole_BOUY_4G_data.gpkg.7z",
