@@ -17,7 +17,7 @@ Elle ne se base pas sur la pub des opérateurs, mais sur des données publiques 
 3. [Comment ça marche](#comment-ça-marche)
 4. [Les données](#les-données)
 5. [L'architecture](#larchitecture)
-6. [Limites](#limites)
+6. [Périmètre](#périmètre)
 7. [Auteurs](#auteurs)
 
 ---
@@ -139,12 +139,13 @@ Pour comprendre les données : [`01_exploration.ipynb`](01_exploration.ipynb) (l
 
 ---
 
-## Limites
+## Périmètre
 
-- Les cartes de couverture de l'Arcep ne couvrent que la **4G**. La 5G est évaluée à partir des antennes.
-- Les mesures Arcep ne couvrent pas toutes les communes : ailleurs, le score s'appuie surtout sur les antennes et la couverture.
-- La France d'outre-mer n'est pas prise en compte.
-- Le résultat est une **estimation** : il ne remplace pas un test sur place avec son propre téléphone.
+- **Zone** : France métropolitaine.
+- **Opérateurs** : Orange, SFR, Bouygues Telecom et Free.
+- **Technologies** : la 4G est évaluée avec les cartes de couverture et les antennes, la 5G avec les antennes.
+- **Communes sans mesures Arcep** : le score s'appuie sur la moyenne nationale, les antennes et la couverture.
+- **Résultat** : une estimation à l'adresse, calculée à partir de données publiques.
 
 ---
 
