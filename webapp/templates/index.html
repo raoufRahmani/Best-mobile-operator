@@ -41,9 +41,8 @@
   <div class="hero-fond" aria-hidden="true"></div>
   <div class="conteneur hero-grille">
     <div class="hero-texte">
-      <span class="pastille"><i aria-hidden="true"></i>Données à jour{% if fraicheur.antennes %} · antennes de {{ fraicheur.antennes }}{% endif %}</span>
-      <h1>Tous «&nbsp;le meilleur réseau&nbsp;»,<br><span class="degrade">mais chez toi&nbsp;?</span></h1>
-      <p class="chapo">Tape ton adresse. On croise les antennes déclarées, les tests faits sur le terrain et les cartes officielles pour te dire quel opérateur capte vraiment le mieux.</p>
+      <h1>Quel réseau chez&nbsp;toi&nbsp;?<span class="degrade sous-titre">Une adresse, quatre opérateurs comparés.</span></h1>
+      <p class="chapo">Antennes, tests terrain et cartes officielles&nbsp;: on croise tout pour trouver qui capte le mieux.</p>
 
       <form class="recherche" id="form" autocomplete="off" role="search">
         <label for="adresse" class="label-recherche">Ton adresse</label>
@@ -99,14 +98,19 @@
 <div id="resultats" hidden>
   <section class="resultat" aria-labelledby="titre-verdict">
     <div class="conteneur">
+      <!-- Le verdict : le logo du gagnant, le titre, une phrase -->
       <div class="entete-section">
         <div>
           <span class="etiquette">01 · Le verdict</span>
-          <h2 id="titre-verdict">Le meilleur opérateur mobile pour toi est...</h2>
+          <div class="verdict-ligne">
+            <div id="logo-gagnant" aria-hidden="true"></div>
+            <div>
+              <h2 id="titre-verdict">Le verdict</h2>
+              <p id="lieu" class="lieu"></p>
+            </div>
+          </div>
         </div>
-        <p id="lieu" class="lieu"></p>
       </div>
-      <div class="verdict" id="conseil"></div>
       <div class="operateurs" id="telephones"></div>
       <div class="legende-points">
         <span>D'où vient le score&nbsp;:</span>

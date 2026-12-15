@@ -38,7 +38,7 @@ def donnees():
 
 def fraicheur():
     """Les versions des données utilisées, lues dans la mémoire du pipeline (affichées sur la page)."""
-    memo = json.loads(MEMO.read_text()) if MEMO.exists() else {}
+    memo = json.loads(MEMO.read_text(encoding="utf-8")) if MEMO.exists() else {}
     mesures = re.search(r"/(\d{4})/", memo.get("arcep", ""))
     couverture = re.search(r"(\d{4})_T(\d)", " ".join(memo.get("couverture", [])))
     return {

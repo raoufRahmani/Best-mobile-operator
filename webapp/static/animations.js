@@ -52,23 +52,26 @@
   reveler(".sources div", ".sources");
 
   // ---------- Résultats (appelé par app.js après chaque recherche) ----------
-  let animation;                                             // l'animation de la recherche précédente
+  let tlResultats;
   window.animerResultats = () => {
-    // Nouvelle recherche avant la fin de la précédente : on termine l'ancienne d'abord,
-    // sinon les éléments repartent d'une opacité à moitié animée et le verdict reste invisible
-    if (animation) animation.progress(1).kill();
-    animation = gsap.timeline({ defaults: { ease: "power3.out" } })
-      .from(".resultat .entete-section > *", { y: 24, opacity: 0, duration: .6, stagger: .08 })
-      .from("#conseil", { y: 30, opacity: 0, scale: .98, duration: .7 }, "-=.3")
-      .from(".verdict-score", { "--s": 0, duration: 1.2, ease: "power2.out" }, "-=.4")
-      .from(".op-carte", { opacity: 0, scale: .92, y: 16, duration: .45, stagger: .07, ease: "back.out(1.4)" }, "-=1")
+    // Une animation précédente encore en cours (nouvelle recherche) : on la termine d'un coup,
+    // sinon les nouvelles animations partiraient de ses valeurs intermédiaires (éléments restés invisibles)
+    if (tlResultats) tlResultats.progress(1).kill();
+
+    // Le titre arrive, puis le logo du gagnant apparaît avec un petit rebond, son nom, l'adresse, et les cartes
+    const tl = tlResultats = gsap.timeline({ defaults: { ease: "power3.out" } });
+    tl.from(".resultat .etiquette, #titre-verdict", { y: 24, opacity: 0, duration: .6, stagger: .08 })
+      .from("#logo-gagnant .logo-tuile", { scale: 0, rotate: -15, duration: .7, ease: "back.out(2.2)" }, .35)
+      .from("#titre-verdict .nom-gagnant", { opacity: 0, y: 14, duration: .5 }, .45)
+      .from("#lieu", { opacity: 0, duration: .5 }, .7);
+    tl.from(".op-carte", { opacity: 0, scale: .92, y: 16, duration: .45, stagger: .07, ease: "back.out(1.4)" }, .8)
       .from(".jauge", { clipPath: "inset(0 100% 0 0)", duration: 1.1, stagger: .08, ease: "power2.inOut" }, "-=.4")
       .from(".mesures s", { opacity: 0, duration: .5, stagger: .02 }, "-=.9")
       .from(".op-carte.gagnant .badge", { scale: 0, duration: .5, ease: "back.out(2.5)" }, "-=.6")
       .from(".legende-points span", { opacity: 0, y: 8, duration: .4, stagger: .04 }, "-=.6");
 
     // Les scores défilent de 0 jusqu'à leur valeur
-    document.querySelectorAll(".compteur b, .verdict-score b").forEach((b) => {
+    document.querySelectorAll(".compteur b").forEach((b) => {
       const fin = +b.textContent, valeur = { n: 0 };
       gsap.to(valeur, { n: fin, duration: 1.4, delay: .4, ease: "power2.out",
         onUpdate: () => (b.textContent = Math.round(valeur.n)) });

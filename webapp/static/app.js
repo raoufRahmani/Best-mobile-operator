@@ -91,8 +91,6 @@ async function lancer() {
 // ---------- 3) Affichage ----------
 function afficher(data) {
   $("resultats").hidden = false;
-  const nbAntennes = data.antennes.length;
-  $("lieu").textContent = `${data.adresse} · ${nbAntennes} antenne${nbAntennes > 1 ? "s" : ""} à moins d'1 km`;
 
   // Les meilleures valeurs des 4 opérateurs : les petites barres de chaque carte s'y comparent
   const ops = data.operateurs;
@@ -101,31 +99,28 @@ function afficher(data) {
     proche: Math.min(...ops.map((o) => o.plus_proche_m ?? Infinity)),
   };
   $("telephones").innerHTML = ops.map((op, i) => carteOperateur(op, i, max)).join("");
-  $("conseil").innerHTML = verdict(data);
+  verdict(data);
 
   radar(data);
   if (window.animerResultats) animerResultats();   // animations.js (GSAP + Lenis), si chargé
   else $("resultats").scrollIntoView({ behavior: "smooth" });
 }
 
-// Le grand bandeau du verdict, avec l'écart avec le 2e
+// Les logos (static/logos/, pris sur Wikimedia Commons) et leur couleur, pour le titre et le halo
+// (Free : le rouge de son logo ; il reste gris ailleurs pour ne pas se confondre avec SFR)
+const LOGOS = { Orange: "orange", SFR: "sfr", Bouygues: "bouygues", Free: "free" };
+const COULEURS_LOGO = { ...COULEURS, Free: "#CD1E25" };
+// Le verdict : le titre de la section (le gagnant dans sa couleur) + une phrase (adresse, marque moins chère)
 function verdict(data) {
-  const [premier, second] = data.operateurs;
-  const ecart = premier.score - second.score;
-  const detail = ecart <= 2
-    ? `Ça se joue à très peu : ${esc(second.nom)} est juste derrière (${second.score}/100).`
-    : `${ecart} points devant ${esc(second.nom)}, le 2e (${second.score}/100).`;
+  $("titre-verdict").innerHTML = `Chez toi, prends <span class="nom-gagnant"><span style="color:${COULEURS_LOGO[data.gagnant]}">${esc(data.gagnant)}</span>.</span>`;
   const moinsCher = data.moins_cher
-    ? `<span class="moins-cher">Moins cher, même réseau : <b>${esc(data.moins_cher)}</b></span>`
-    : `<span class="moins-cher">Free est déjà l'un des opérateurs les moins chers</span>`;
-  return `
-    <div class="verdict-score" style="--s:${premier.score}"><b>${premier.score}</b></div>
-    <div>
-      <div class="grand"><em>${esc(data.gagnant)}</em></div>
-      <p>${detail}</p>
-      ${moinsCher}
-    </div>
-    <a href="#methode">Voir le calcul ↓</a>`;
+    ? `Même réseau, moins cher : <b>${esc(data.moins_cher)}</b>`
+    : "Free est déjà l'un des opérateurs les moins chers";
+  $("lieu").innerHTML = `${esc(data.adresse)} · ${moinsCher}`;
+
+  // Le logo du gagnant, à côté du titre
+  $("logo-gagnant").innerHTML = `<span class="logo-tuile" data-op="${data.gagnant}" style="--c:${COULEURS_LOGO[data.gagnant]}">
+    <img src="/static/logos/${LOGOS[data.gagnant]}.svg" alt=""></span>`;
 }
 
 // Une carte = un opérateur : score, détail du score, mesures comparées au meilleur des 4
@@ -172,23 +167,24 @@ function radar(data) {
   const centre = [data.latitude, data.longitude];
   if (!carte) {
     carte = L.map("carte", { scrollWheelZoom: false });
-    // Fond de carte : le Plan IGN (gratuit, sans clé ; CARTO demande désormais une clé), assombri en CSS
+    // Fond de carte : le Plan IGN en couleurs normales (gratuit, sans clé ; CARTO demande désormais une clé)
     L.tileLayer("https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2" +
       "&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}",
-      { attribution: "© IGN – Géoplateforme", maxZoom: 19, className: "fond-sombre" }).addTo(carte);
+      { attribution: "© IGN – Géoplateforme", maxZoom: 19 }).addTo(carte);
   }
   carte.eachLayer((c) => { if (!(c instanceof L.TileLayer)) carte.removeLayer(c); });
   carte.setView(centre, 15);
 
   [250, 500, 1000].forEach((r) => L.circle(centre,
-    { radius: r, color: "#94A3B8", opacity: .6, weight: 1.2, dashArray: r < 1000 ? "3 6" : null, fill: false, interactive: false }).addTo(carte));
+    { radius: r, color: "#334155", opacity: .7, weight: 1.5, dashArray: r < 1000 ? "3 6" : null, fill: false, interactive: false }).addTo(carte));
 
   couches = {};
   for (const nom of Object.keys(COULEURS)) couches[nom] = L.layerGroup().addTo(carte);
   for (const a of data.antennes) {
     L.circleMarker([a.lat, a.lon], {
-      radius: a.techno === "5G" ? 8 : 6, color: "#070B14", weight: 1.5,
-      fillColor: COULEURS[a.operateur], fillOpacity: 1,
+      // Contour foncé + ombre (style.css) : les points restent bien visibles sur le plan clair
+      radius: a.techno === "5G" ? 9 : 7, color: "#0B1120", weight: 2.5,
+      fillColor: COULEURS[a.operateur], fillOpacity: 1, className: "point-antenne",
     }).bindTooltip(`${a.operateur} · ${a.techno}`).addTo(couches[a.operateur]);
   }
   L.marker(centre, { icon: L.divIcon({ className: "", html: '<div class="moi"></div>', iconSize: [22, 22] }) })

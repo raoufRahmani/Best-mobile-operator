@@ -36,14 +36,14 @@ from pipeline.couverture import CODES, vers_grille, assembler      # cartes de c
 
 # Lit le carnet. S'il n'existe pas encore (1er lancement), renvoie {} : tout sera considéré comme nouveau.
 def lire_memo():
-    return json.loads(MEMO.read_text()) if MEMO.exists() else {}
+    return json.loads(MEMO.read_text(encoding="utf-8")) if MEMO.exists() else {}
 
 # Met à jour UNE entrée du carnet ("anfr", "arcep" ou "couverture") sans toucher aux autres.
 def ecrire_memo(cle, valeur):
     memo = lire_memo()                                   # on relit tout le carnet
     memo[cle] = valeur                                   # on change une seule ligne
     MEMO.parent.mkdir(parents=True, exist_ok=True)       # on crée le dossier data/ s'il manque
-    MEMO.write_text(json.dumps(memo, indent=2))          # on réécrit (indent=2 : lisible par un humain)
+    MEMO.write_text(json.dumps(memo, indent=2), encoding="utf-8")          # on réécrit (indent=2 : lisible par un humain)
 
 # data.gouv.fr garde tout l'historique (novembre, octobre...) : on garde le fichier le plus récent
 # parmi ceux dont le titre commence par le bon texte.
