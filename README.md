@@ -118,7 +118,7 @@ pipeline/extraction.sh  →  pipeline/clean.py  →  data/  →  webapp/app.py
 ```
 
 ```
-├── install.sh        installe tout dans .venv avec uv, une seule fois après le clone
+├── install.sh        installe les librairies
 ├── pyproject.toml    les librairies du projet (uv) ; uv.lock fige leurs versions exactes
 ├── bin/              trouver_python.sh : trouve le Python de .venv (Windows, Mac, Linux)
 ├── run.sh            lance tout : le pipeline en boucle (arrière-plan) + l'appli
@@ -129,7 +129,7 @@ pipeline/extraction.sh  →  pipeline/clean.py  →  data/  →  webapp/app.py
 ├── log/              les logs : un par passage du pipeline + webapp.log
 ├── archived/         les anciennes versions de data/
 ├── tests/            les tests automatiques (pytest)
-├── .github/workflows/ la CI/CD : tests + image Docker à chaque push
+├── .github/workflows/ la CI/CD
 └── Dockerfile        emballe le tout dans une image Docker
 ```
 
@@ -142,9 +142,7 @@ Pour comprendre les données : [`01_exploration.ipynb`](01_exploration.ipynb) (l
 ## Périmètre
 
 - **Zone** : France métropolitaine.
-- **Opérateurs** : Orange, SFR, Bouygues Telecom et Free.
 - **Technologies** : la 4G est évaluée avec les cartes de couverture et les antennes, la 5G avec les antennes.
-- **Communes sans mesures Arcep** : le score s'appuie sur la moyenne nationale, les antennes et la couverture.
 - **Résultat** : une estimation à l'adresse, calculée à partir de données publiques.
 
 ---
