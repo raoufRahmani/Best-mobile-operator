@@ -142,7 +142,9 @@ Pour comprendre les données : [`01_exploration.ipynb`](01_exploration.ipynb) (l
 ## Périmètre
 
 - **Zone** : France métropolitaine.
+- **Opérateurs** : Orange, SFR, Bouygues Telecom et Free.
 - **Technologies** : la 4G est évaluée avec les cartes de couverture et les antennes, la 5G avec les antennes.
+- **Communes sans mesures Arcep** : le score s'appuie sur la moyenne nationale, les antennes et la couverture.
 - **Résultat** : une estimation à l'adresse, calculée à partir de données publiques.
 
 ---
