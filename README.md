@@ -8,6 +8,20 @@ Elle ne se base pas sur la pub des opérateurs, mais sur des données publiques 
 
 ---
 
+## Table des matières
+
+1. [Lancer l'appli](#lancer-lappli)
+   - [Avec Docker](#a-avec-docker)
+   - [Sans Docker](#b-sans-docker)
+2. [Tests, CI/CD et supervision](#tests-cicd-et-supervision)
+3. [Comment ça marche](#comment-ça-marche)
+4. [Les données](#les-données)
+5. [L'architecture](#larchitecture)
+6. [Limites](#limites)
+7. [Auteurs](#auteurs)
+
+---
+
 ## Lancer l'appli
 
 ### A. Avec Docker
