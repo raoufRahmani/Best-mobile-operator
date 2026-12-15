@@ -4,65 +4,77 @@ On rentre une adresse, l'appli retourne quel opérateur mobile capte le mieux à
 
 Elle ne se base pas sur la pub des opérateurs, mais sur des données publiques : les antennes déclarées à l'ANFR, les tests faits sur le terrain par l'Arcep (pages web, vidéo, débit), et les cartes de couverture officielles.
 
-> Dans le cadre d'un projet en cours d'Ingénierie du code, M2 MoSEF, Université Paris 1 Panthéon-Sorbonne.
+> Projet réalisé en binôme dans le cadre du cours d'Ingénierie du code, M2 MoSEF, Université Paris 1 Panthéon-Sorbonne.
+
+## Table des matières
+
+1. [Fonctionnalités](#fonctionnalités)
+2. [Lancer l'appli avec Docker](#lancer-lappli-avec-docker)
+3. [Lancer l'appli sans Docker](#lancer-lappli-sans-docker)
+4. [Comment ça marche](#comment-ça-marche)
+5. [Les données](#les-données)
+6. [L'architecture](#larchitecture)
+7. [Tests, CI/CD et supervision](#tests-cicd-et-supervision)
+8. [Limites](#limites)
+9. [Équipe](#équipe)
 
 ---
 
-## Lancer l'appli
+## Fonctionnalités
 
-### A. Avec Docker
-
-Il faut juste [Docker Desktop](https://www.docker.com/products/docker-desktop/) installé et lancé.
-
-```bash
-docker run -p 8501:8501 -v bmo_data:/app/data raoufrhm/best-mobile-operator:latest
-```
-
-Puis ouvrir **http://localhost:8501**.
-
-L'appli démarre directement, les données déjà préparées (~27 Mo) sont dans le dépôt, dans `data/`, il n'y a rien à télécharger. 
-En arrière-plan, le pipeline vérifie chaque jour si l'ANFR ou l'Arcep ont publié une nouvelle version, et ne télécharge que dans ce cas. Le volume `bmo_data` garde ces mises à jour d'un lancement à l'autre.
-
-### B. Sans Docker
-
-```bash
-git clone https://github.com/raoufRahmani/Best-mobile-operator.git
-cd Best-mobile-operator
-bash install.sh     # une seule fois : uv crée l'environnement .venv et y installe les librairies
-bash run.sh         # lance l'appli + le pipeline
-```
-
-La page s'ouvre toute seule dans le navigateur (**http://localhost:8501**). Sur un serveur sans écran, elle ne s'ouvre pas, il faut aller soi-même sur `http://<adresse du serveur>:8501`.
-
-/!\ AVANT il faut Git et **[uv](https://docs.astral.sh/uv/)**, l'outil qui gère l'environnement Python du projet. Pas besoin d'installer Python car uv télécharge lui-même Python 3.14 s'il manque.
-
-| Système | Où taper les commandes | Installer uv |
-|---|---|---|
-| Windows | **Git Bash** (installé avec [Git](https://git-scm.com)), pas PowerShell | Dans PowerShell, une fois : `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` |
-| Mac | Terminal | `curl -LsSf https://astral.sh/uv/install.sh \| sh` (ou `brew install uv`) |
-| Linux (Ubuntu, Debian) | Terminal | `curl -LsSf https://astral.sh/uv/install.sh \| sh`, et `sudo apt install git curl unzip` |
-
-Les librairies et leurs versions exactes sont dans `pyproject.toml` et `uv.lock`. `install.sh` fait `uv sync` et explique quoi faire si uv manque.
-Ajouter une librairie : `uv add <nom>` (met à jour `pyproject.toml` et `uv.lock`, à commiter).
-Port déjà utilisé ? `PORT=8600 bash run.sh`.
+- **Recherche par adresse**, avec des suggestions pendant la frappe.
+- **Verdict** : l'opérateur à choisir à cette adresse, et son avance sur le deuxième.
+- **Classement des 4 opérateurs** : un score sur 100, avec le détail des points, le débit, les tests réussis, la couverture 4G et l'antenne la plus proche.
+- **Carte interactive** des antennes 4G et 5G à moins d'1 km, à filtrer par opérateur.
+- **Conseil pour payer moins cher** : la marque moins chère qui utilise le même réseau (Sosh, RED by SFR, B&You).
+- **Lien partageable** : l'adresse recherchée est gardée dans l'URL.
+- **Données à jour** : un pipeline vérifie chaque jour si de nouvelles données sont publiées.
 
 ---
 
-## Tests, CI/CD et supervision
+## Lancer l'appli avec Docker
 
-```bash
-uv run pytest
-```
-Les tests (`tests/`) vérifient les calculs (distance, positions ANFR, grille de couverture, lissage des mesures, poids du score) et l'appli (page, `/sante`, `/api/score`). Ils n'ont pas besoin d'Internet, l'API Adresse est remplacée par une fausse. pytest est installé par `bash install.sh` (groupe `dev` de `pyproject.toml`).
+1. Prérequis : [Docker Desktop](https://www.docker.com/products/docker-desktop/) installé et lancé.
+2. Dans un terminal :
+   ```bash
+   docker run -p 8501:8501 -v bmo_data:/app/data raoufrhm/best-mobile-operator:latest
+   ```
+3. Ouvrir **http://localhost:8501** dans un navigateur.
+4. Pour arrêter l'appli : `Ctrl + C`.
 
-**CI/CD (GitHub Actions, `.github/workflows/ci.yml`)** : à chaque push sur `master`, GitHub
-1. lance les tests ;
-2. s'ils passent, construit l'image Docker, la démarre et vérifie qu'elle répond sur `/sante` ;
-3. publie l'image sur Docker Hub, seulement si le secret `DOCKERHUB_TOKEN` est configuré (GitHub -> Settings -> Secrets and variables -> Actions).
+Il n'y a rien d'autre à télécharger : les données déjà préparées (~27 Mo) sont dans l'image. Le volume `bmo_data` garde les mises à jour du pipeline d'un lancement à l'autre.
 
-Le résultat est visible dans l'onglet **Actions** du dépôt.
+---
 
-**Supervision** : `/sante` répond `{"statut": "ok"}` si l'appli tourne et que ses 3 fichiers de données sont là (sinon code 503). Docker l'appelle toutes les 30 s (`HEALTHCHECK` du `Dockerfile`) : `docker ps` affiche `healthy` ou `unhealthy`.
+## Lancer l'appli sans Docker
+
+1. Prérequis : Git et **[uv](https://docs.astral.sh/uv/)**, l'outil qui gère l'environnement Python du projet. Pas besoin d'installer Python : uv télécharge lui-même Python 3.14 s'il manque.
+
+   | Système | Où taper les commandes | Installer uv |
+   |---|---|---|
+   | Windows | **Git Bash** (installé avec [Git](https://git-scm.com)), pas PowerShell | Dans PowerShell, une fois : `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` |
+   | Mac | Terminal | `curl -LsSf https://astral.sh/uv/install.sh \| sh` (ou `brew install uv`) |
+   | Linux (Ubuntu, Debian) | Terminal | `curl -LsSf https://astral.sh/uv/install.sh \| sh`, et `sudo apt install git curl unzip` |
+
+2. Cloner le dépôt et entrer dans le dossier :
+   ```bash
+   git clone https://github.com/raoufRahmani/Best-mobile-operator.git
+   cd Best-mobile-operator
+   ```
+3. Installer les librairies dans `.venv` (une seule fois) :
+   ```bash
+   bash install.sh
+   ```
+4. Lancer l'appli et le pipeline :
+   ```bash
+   bash run.sh
+   ```
+5. La page s'ouvre toute seule dans le navigateur (**http://localhost:8501**). Sur un serveur sans écran, aller sur `http://<adresse du serveur>:8501`.
+6. Pour arrêter l'appli : `Ctrl + C`.
+
+**Bon à savoir**
+- Port déjà utilisé : `PORT=8600 bash run.sh`.
+- Ajouter une librairie : `uv add <nom>`, puis commiter `pyproject.toml` et `uv.lock` (les versions exactes).
 
 ---
 
@@ -83,7 +95,7 @@ Le résultat est visible dans l'onglet **Actions** du dépôt.
 | Antennes 5G rapide (3500 MHz) à moins d'1 km | 10 % | ANFR |
 | Distance à l'antenne la plus proche | 10 % | ANFR |
 
-/!\ Un détail important : l'Arcep n'a fait des tests que dans 1 647 communes (mesures 2026). Quand il y a peu de tests près de l'adresse, on ne leur fait pas aveuglément confiance : on les mélange avec la moyenne générale, et plus il y a de tests, plus le local pèse. Sans ça, un seul test raté pouvait suffire à faire perdre un opérateur.
+**Un détail important** : l'Arcep n'a fait des tests que dans 1 647 communes (mesures 2026). Quand il y a peu de tests près de l'adresse, on ne leur fait pas aveuglément confiance : on les mélange avec la moyenne générale, et plus il y a de tests, plus le local pèse. Sans ça, un seul test raté pouvait suffire à faire perdre un opérateur.
 
 ---
 
@@ -137,6 +149,24 @@ Pour comprendre les données : [`01_exploration.ipynb`](01_exploration.ipynb) (l
 
 ---
 
+## Tests, CI/CD et supervision
+
+```bash
+uv run pytest
+```
+Les tests (`tests/`) vérifient les calculs (distance, positions ANFR, grille de couverture, lissage des mesures, poids du score) et l'appli (page, `/sante`, `/api/score`). Ils n'ont pas besoin d'Internet, l'API Adresse est remplacée par une fausse. pytest est installé par `bash install.sh` (groupe `dev` de `pyproject.toml`).
+
+**CI/CD (GitHub Actions, `.github/workflows/ci.yml`)** : à chaque push sur `master`, GitHub
+1. lance les tests ;
+2. s'ils passent, construit l'image Docker, la démarre et vérifie qu'elle répond sur `/sante` ;
+3. publie l'image sur Docker Hub, seulement si le secret `DOCKERHUB_TOKEN` est configuré (GitHub -> Settings -> Secrets and variables -> Actions).
+
+Le résultat est visible dans l'onglet **Actions** du dépôt.
+
+**Supervision** : `/sante` répond `{"statut": "ok"}` si l'appli tourne et que ses 3 fichiers de données sont là (sinon code 503). Docker l'appelle toutes les 30 s (`HEALTHCHECK` du `Dockerfile`) : `docker ps` affiche `healthy` ou `unhealthy`.
+
+---
+
 ## Limites
 
 - Les cartes de couverture de l'Arcep ne couvrent que la **4G**. La 5G est évaluée à partir des antennes.
@@ -146,9 +176,8 @@ Pour comprendre les données : [`01_exploration.ipynb`](01_exploration.ipynb) (l
 
 ---
 
-## Auteurs
+## Équipe
 
-- Aya WIFAK
-- Abderraouf RAHMANI
+Projet réalisé par **Aya WIFAK** et **Abderraouf RAHMANI**.
 
 Image Docker : [raoufrhm/best-mobile-operator](https://hub.docker.com/r/raoufrhm/best-mobile-operator)
