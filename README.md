@@ -34,8 +34,7 @@ docker run -p 8501:8501 -v bmo_data:/app/data raoufrhm/best-mobile-operator:late
 
 Puis ouvrir **http://localhost:8501**.
 
-L'appli démarre directement, les données déjà préparées (~27 Mo) sont dans le dépôt, dans `data/`, il n'y a rien à télécharger. 
-En arrière-plan, le pipeline vérifie chaque jour si l'ANFR ou l'Arcep ont publié une nouvelle version, et ne télécharge que dans ce cas. Le volume `bmo_data` garde ces mises à jour d'un lancement à l'autre.
+Les données préparées (~27 Mo) sont incluses dans l'image. Le volume `bmo_data` garde les mises à jour du pipeline d'un lancement à l'autre.
 
 ### B. Sans Docker
 
@@ -56,8 +55,6 @@ La page s'ouvre toute seule dans le navigateur (**http://localhost:8501**). Sur 
 | Mac | Terminal | `curl -LsSf https://astral.sh/uv/install.sh \| sh` (ou `brew install uv`) |
 | Linux (Ubuntu, Debian) | Terminal | `curl -LsSf https://astral.sh/uv/install.sh \| sh`, et `sudo apt install git curl unzip` |
 
-Les librairies et leurs versions exactes sont dans `pyproject.toml` et `uv.lock`. `install.sh` fait `uv sync` et explique quoi faire si uv manque.
-Ajouter une librairie : `uv add <nom>` (met à jour `pyproject.toml` et `uv.lock`, à commiter).
 Port déjà utilisé ? `PORT=8600 bash run.sh`.
 
 ---
@@ -67,12 +64,12 @@ Port déjà utilisé ? `PORT=8600 bash run.sh`.
 ```bash
 uv run pytest
 ```
-Les tests (`tests/`) vérifient les calculs (distance, positions ANFR, grille de couverture, lissage des mesures, poids du score) et l'appli (page, `/sante`, `/api/score`). Ils n'ont pas besoin d'Internet, l'API Adresse est remplacée par une fausse. pytest est installé par `bash install.sh` (groupe `dev` de `pyproject.toml`).
+Les tests (`tests/`) vérifient les calculs et les routes de l'appli, sans Internet.
 
 **CI/CD (GitHub Actions, `.github/workflows/ci.yml`)** : à chaque push sur `master`, GitHub
 1. lance les tests ;
 2. s'ils passent, construit l'image Docker, la démarre et vérifie qu'elle répond sur `/sante` ;
-3. publie l'image sur Docker Hub, seulement si le secret `DOCKERHUB_TOKEN` est configuré (GitHub -> Settings -> Secrets and variables -> Actions).
+3. publie l'image sur Docker Hub.
 
 Le résultat est visible dans l'onglet **Actions** du dépôt.
 
@@ -126,17 +123,8 @@ pipeline/extraction.sh  →  pipeline/clean.py  →  data/  →  webapp/app.py
 ├── bin/              trouver_python.sh : trouve le Python de .venv (Windows, Mac, Linux)
 ├── run.sh            lance tout : le pipeline en boucle (arrière-plan) + l'appli
 ├── config.py         la configuration : adresses des sources, chemins, port
-├── pipeline/         préparer les données (toutes les 24 h)
-│   ├── extraction.sh   télécharge en bash (curl) seulement les nouvelles versions
-│   ├── grille.py       la partie Python de l'extraction de la couverture (.7z → grille)
-│   ├── clean.py        nettoie → data/*.csv.gz, puis supprime le brut
-│   ├── couverture.py   cartes de couverture (3 Go) → grille de 100 m (21 Mo)
-│   └── archive.py      range l'ancienne version des fichiers dans archived/
+├── pipeline/         préparer les données (toutes les 24 h, télécharge seulement les nouvelles versions)
 ├── webapp/           l'appli web (Flask)
-│   ├── app.py          la page + les routes /api/...
-│   ├── adresse.py      adresse → GPS
-│   ├── antennes_proches.py, score.py   le calcul du verdict
-│   └── templates/, static/             HTML, CSS, JS
 ├── data/             les données préparées (dans le dépôt)
 ├── log/              les logs : un par passage du pipeline + webapp.log
 ├── archived/         les anciennes versions de data/
@@ -154,7 +142,7 @@ Pour comprendre les données : [`01_exploration.ipynb`](01_exploration.ipynb) (l
 ## Limites
 
 - Les cartes de couverture de l'Arcep ne couvrent que la **4G**. La 5G est évaluée à partir des antennes.
-- Les mesures Arcep couvrent 1 647 communes : ailleurs, le score s'appuie surtout sur les antennes et la couverture.
+- Les mesures Arcep ne couvrent pas toutes les communes : ailleurs, le score s'appuie surtout sur les antennes et la couverture.
 - La France d'outre-mer n'est pas prise en compte.
 - Le résultat est une **estimation** : il ne remplace pas un test sur place avec son propre téléphone.
 
