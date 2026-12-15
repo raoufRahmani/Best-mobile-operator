@@ -112,10 +112,7 @@ Toutes les données sont ouvertes, et elles sont récupérées automatiquement v
 
 ## L'architecture
 
-```
-pipeline/extraction.sh  →  pipeline/clean.py  →  data/  →  webapp/app.py
-   (télécharger)           (nettoyer)        (27 Mo)     (le site)
-```
+![Architecture du projet : sources open data, pipeline (télécharger, nettoyer), data/, calcul du score, navigateur](docs/architecture.svg)
 
 ```
 ├── install.sh        installe les librairies

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="440" viewBox="0 0 1300 440" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Architecture de « Quel opérateur chez moi ? »</title>
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="fleche-verte" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22C55E"/>
+    </marker>
+    <linearGradient id="vert" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4ADE80"/><stop offset="1" stop-color="#16A34A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fond -->
+  <rect width="1300" height="440" rx="24" fill="#070B14"/>
+
+  <!-- Titre -->
+  <text x="40" y="52" fill="#F8FAFC" font-size="24" font-weight="700">Du fichier open data au verdict</text>
+  <text x="40" y="78" fill="#94A3B8" font-size="14">Le pipeline prépare les données en fond, toutes les 24 h. L'appli ne fait que les lire et calculer autour de l'adresse.</text>
+
+  <!-- ========== Sources ========== -->
+  <text x="40" y="134" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="1.5">SOURCES OPEN DATA</text>
+  <g>
+    <rect x="40" y="148" width="200" height="72" rx="12" fill="#0F1626" stroke="#1E293B"/>
+    <text x="56" y="176" fill="#F8FAFC" font-size="15" font-weight="700">ANFR</text>
+    <text x="56" y="200" fill="#94A3B8" font-size="13">les antennes · mensuel</text>
+  </g>
+  <g>
+    <rect x="40" y="234" width="200" height="72" rx="12" fill="#0F1626" stroke="#1E293B"/>
+    <text x="56" y="262" fill="#F8FAFC" font-size="15" font-weight="700">Arcep</text>
+    <text x="56" y="286" fill="#94A3B8" font-size="13">tests terrain · annuel</text>
+  </g>
+  <g>
+    <rect x="40" y="320" width="200" height="72" rx="12" fill="#0F1626" stroke="#1E293B"/>
+    <text x="56" y="348" fill="#F8FAFC" font-size="15" font-weight="700">Arcep</text>
+    <text x="56" y="372" fill="#94A3B8" font-size="13">couverture 4G · trimestriel</text>
+  </g>
+
+  <!-- ========== Pipeline (accolade au-dessus des 2 étapes) ========== -->
+  <path d="M300,140 L300,130 L690,130 L690,140" fill="none" stroke="#22C55E" stroke-opacity=".6" stroke-width="1.5"/>
+  <rect x="425" y="118" width="140" height="24" rx="12" fill="#070B14" stroke="#14532D"/>
+  <text x="495" y="134" fill="#4ADE80" font-size="12" font-weight="700" text-anchor="middle">PIPELINE · 24 h</text>
+
+  <g>
+    <rect x="300" y="210" width="170" height="120" rx="14" fill="#0F1626" stroke="#22C55E" stroke-opacity=".5"/>
+    <text x="316" y="238" fill="#22C55E" font-size="11.5" font-weight="700" letter-spacing="1.2">1 · TÉLÉCHARGER</text>
+    <text x="316" y="266" fill="#F8FAFC" font-size="15" font-weight="700" font-family="Consolas, 'JetBrains Mono', monospace">extraction.sh</text>
+    <text x="316" y="292" fill="#94A3B8" font-size="13">seulement les</text>
+    <text x="316" y="310" fill="#94A3B8" font-size="13">nouvelles versions</text>
+  </g>
+  <g>
+    <rect x="520" y="210" width="170" height="120" rx="14" fill="#0F1626" stroke="#22C55E" stroke-opacity=".5"/>
+    <text x="536" y="238" fill="#22C55E" font-size="11.5" font-weight="700" letter-spacing="1.2">2 · NETTOYER</text>
+    <text x="536" y="266" fill="#F8FAFC" font-size="15" font-weight="700" font-family="Consolas, 'JetBrains Mono', monospace">clean.py</text>
+    <text x="536" y="292" fill="#94A3B8" font-size="13">ne garde que</text>
+    <text x="536" y="310" fill="#94A3B8" font-size="13">l'utile</text>
+  </g>
+
+  <!-- ========== Données prêtes ========== -->
+  <g>
+    <path d="M745,222 L745,318 A60,15 0 0 0 865,318 L865,222" fill="url(#vert)"/>
+    <ellipse cx="805" cy="222" rx="60" ry="15" fill="#86EFAC"/>
+    <text x="805" y="270" fill="#052E14" font-size="11.5" font-weight="800" text-anchor="middle" letter-spacing="1.2">3 · STOCKER</text>
+    <text x="805" y="294" fill="#052E14" font-size="18" font-weight="800" text-anchor="middle" font-family="Consolas, 'JetBrains Mono', monospace">data/</text>
+  </g>
+  <text x="805" y="362" fill="#CBD5E1" font-size="13" text-anchor="middle">antennes · mesures · couverture</text>
+
+  <!-- ========== API Adresse ========== -->
+  <g>
+    <rect x="920" y="104" width="170" height="62" rx="12" fill="#0F1626" stroke="#475569" stroke-dasharray="5 4"/>
+    <text x="936" y="130" fill="#F8FAFC" font-size="14" font-weight="700">API Adresse (IGN)</text>
+    <text x="936" y="150" fill="#94A3B8" font-size="12.5">ton adresse → GPS</text>
+  </g>
+
+  <!-- ========== Calculer ========== -->
+  <g>
+    <rect x="920" y="210" width="170" height="120" rx="14" fill="#0F1626" stroke="#A78BFA" stroke-opacity=".6"/>
+    <text x="936" y="238" fill="#A78BFA" font-size="11.5" font-weight="700" letter-spacing="1.2">4 · CALCULER</text>
+    <text x="936" y="266" fill="#F8FAFC" font-size="15" font-weight="700" font-family="Consolas, 'JetBrains Mono', monospace">app.py</text>
+    <text x="936" y="292" fill="#94A3B8" font-size="13">un score sur 100</text>
+    <text x="936" y="310" fill="#94A3B8" font-size="13">par opérateur</text>
+  </g>
+
+  <!-- ========== Afficher ========== -->
+  <g>
+    <rect x="1140" y="210" width="130" height="120" rx="14" fill="#0F1626" stroke="#38BDF8" stroke-opacity=".6"/>
+    <text x="1156" y="238" fill="#38BDF8" font-size="11.5" font-weight="700" letter-spacing="1.2">5 · AFFICHER</text>
+    <text x="1156" y="266" fill="#F8FAFC" font-size="15" font-weight="700">Navigateur</text>
+    <text x="1156" y="292" fill="#94A3B8" font-size="13">verdict</text>
+    <text x="1156" y="310" fill="#94A3B8" font-size="13">+ carte</text>
+  </g>
+
+  <!-- ========== Flèches ========== -->
+  <path d="M240,184 C272,184 268,255 296,255" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#fleche)"/>
+  <path d="M240,270 L296,270" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#fleche)"/>
+  <path d="M240,356 C272,356 268,285 296,285" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#fleche)"/>
+  <path d="M470,270 L516,270" fill="none" stroke="#22C55E" stroke-width="2" marker-end="url(#fleche-verte)"/>
+  <path d="M690,270 L741,270" fill="none" stroke="#22C55E" stroke-width="2" marker-end="url(#fleche-verte)"/>
+  <path d="M865,270 L916,270" fill="none" stroke="#22C55E" stroke-width="2" marker-end="url(#fleche-verte)"/>
+  <path d="M1005,166 L1005,206" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#fleche)"/>
+  <path d="M1090,270 L1136,270" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#fleche)"/>
+</svg>
