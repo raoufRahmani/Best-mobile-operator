@@ -22,3 +22,8 @@ dependencies = [
 # Pour les tests seulement (installé par « uv sync », pas dans l'image Docker)
 [dependency-groups]
 dev = ["pytest==9.2.0"]
+
+# Réglages de pytest : les tests sont dans tests/, lancés depuis la racine du projet
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -4,14 +4,14 @@ Lit les fichiers bruts téléchargés (data_raw/) et produit des fichiers propre
 data/sites.csv.gz   = 1 ligne par site × opérateur × techno × fréquence (France métropolitaine, 4G/5G).
 data/mesures.csv.gz = 1 ligne par test Arcep.
 Les fichiers de data/ sont dans le dépôt Git : un clone n'a rien à télécharger.
-Une source n'est traitée que si collect.py vient d'en télécharger une nouvelle version ; le brut est ensuite supprimé.
+Une source n'est traitée que si extraction.sh vient d'en télécharger une nouvelle version ; le brut est ensuite supprimé.
 L'ancienne version de chaque fichier est rangée dans archived/.
 Lancement, depuis la racine du projet : python -m pipeline.clean
 
 En résumé :
   ANFR  : 3 tables SUP_*.txt (~60 Mo)   -> data/sites.csv.gz   (4,9 Mo)
   Arcep : data_habitations.csv (93 Mo)  -> data/mesures.csv.gz (1,4 Mo)
-  (la couverture 4G n'est pas traitée ici : collect.py la transforme déjà en grille)
+  (la couverture 4G n'est pas traitée ici : extraction.sh + grille.py la transforment déjà en grille)
 """
 import os                                  # remplacer un fichier d'un coup (os.replace)
 import shutil                              # supprimer un dossier entier (le brut)
@@ -20,9 +20,9 @@ from config import BRUT, SITES, MESURES    # les chemins viennent de config.py
 from pipeline.archive import archiver      # range l'ancienne version dans archived/
 
 # Où lire le brut, où écrire le résultat
-ANFR = BRUT / "anfr"                       # data_raw/anfr/   (rempli par collect.py)
+ANFR = BRUT / "anfr"                       # data_raw/anfr/   (rempli par extraction.sh)
 SORTIE = SITES                             # data/sites.csv.gz
-ARCEP = BRUT / "arcep"                     # data_raw/arcep/  (rempli par collect.py)
+ARCEP = BRUT / "arcep"                     # data_raw/arcep/  (rempli par extraction.sh)
 SORTIE_MESURES = MESURES                   # data/mesures.csv.gz
 
 
@@ -196,8 +196,8 @@ def clean_arcep():
 
 
 # =====================================================================
-# Lancement : python -m pipeline.clean (ou run.sh, juste après collect.py)
-# On ne nettoie une source QUE si son brut est là, c'est-à-dire si collect.py vient de la télécharger.
+# Lancement : python -m pipeline.clean (ou run.sh, juste après extraction.sh)
+# On ne nettoie une source QUE si son brut est là, c'est-à-dire si extraction.sh vient de la télécharger.
 # Ensuite on supprime le brut : il ne sert plus, et on libère la place sur le disque.
 # =====================================================================
 if __name__ == "__main__":

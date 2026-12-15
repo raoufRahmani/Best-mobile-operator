@@ -49,7 +49,7 @@ NIVEAUX = {0: "Pas de couverture", 1: "Couverture limitée", 2: "Bonne couvertur
 
 # =====================================================================
 # Pipeline : la carte d'UN opérateur -> une grille de niveaux (0 à 3)
-# Appelée par collect.py, une fois par opérateur et par trimestre.
+# Appelée par grille.py, une fois par opérateur et par trimestre.
 # =====================================================================
 def vers_grille(gpkg):
     """Carte de couverture d'UN opérateur (.gpkg) -> grille 100 m (0 à 3 par case). ~5 min."""

@@ -1,1 +1,1 @@
-"""Le pipeline de données : collect.py (télécharger) → clean.py (nettoyer) ; couverture.py (grille)."""
+"""Le pipeline de données : extraction.sh (télécharger) → clean.py (nettoyer) ; couverture.py (grille)."""

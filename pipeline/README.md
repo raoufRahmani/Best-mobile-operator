@@ -7,7 +7,6 @@ Tourne en arrière-plan, toutes les 24 h.
 |---|---|
 | `extraction.sh` | **Étape 1, en bash** (curl) : télécharge dans `data_raw/`, seulement si une source a publié une nouvelle version (mémoire : `data/derniere_version.json`). Les réglages sont lus dans `config.py` |
 | `grille.py` | Appelé par `extraction.sh` pour la couverture : ouvre un `.7z` et calcule la grille (ce que bash ne sait pas faire), puis assemble les 4 grilles |
-| `collect.py` | La même extraction en Python : n'est plus utilisée par `run.sh` |
 | `clean.py` | **Étape 2** : nettoie, écrit `data/sites.csv.gz` et `data/mesures.csv.gz`, puis supprime le brut |
 | `couverture.py` | Transforme les cartes de couverture Arcep en grille `data/couverture_4g.npz` (appelé par `grille.py`) ; lit aussi le niveau à un point pour l'appli |
 | `archive.py` | Range l'ancienne version d'un fichier de `data/` dans `archived/` avant de la remplacer |
