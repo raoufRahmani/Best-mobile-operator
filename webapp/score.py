@@ -34,7 +34,12 @@ def score_adresse(adresse, sites, mesures):
 
     # 3) Score = moyenne pondérée des notes
     tableau["score"] = sum(poids * tableau[note] for note, poids in POIDS.items()).round(2)
-    return lieu, tableau.sort_values("score", ascending=False)
+
+    # 4) Classement : par score ; à score égal, par les mesures réelles (tests réussis, puis débit),
+    #    arrondis comme à l'écran (sinon l'égalité était départagée par l'ordre alphabétique)
+    tableau["taux_arrondi"] = tableau["taux_ajuste"].round()
+    tableau = tableau.sort_values(["score", "taux_arrondi", "debit_ajuste"], ascending=False, na_position="last")
+    return lieu, tableau.drop(columns="taux_arrondi")
 
 
 if __name__ == "__main__":
