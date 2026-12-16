@@ -86,13 +86,15 @@ Le résultat est visible dans l'onglet **Actions** du dépôt.
    - le niveau de couverture 4G annoncé à cette adresse précise (cartes Arcep).
 3. Chaque critère devient une note de 0 à 1, puis on fait une moyenne pondérée :
 
-| Critère | Poids | Source |
-|---|---|---|
-| Couverture 4G officielle | 30 % | Arcep |
-| Tests réussis autour de l'adresse | 30 % | Arcep |
-| Débit mesuré | 20 % | Arcep |
-| Antennes 5G rapide (3500 MHz) à moins d'1 km | 10 % | ANFR |
-| Distance à l'antenne la plus proche | 10 % | ANFR |
+| Critère | Poids | Note maximale (1) | Source |
+|---|---|---|---|
+| Couverture 4G officielle | 30 % | « Très bonne couverture » | Arcep |
+| Tests réussis autour de l'adresse | 30 % | 100 % de tests réussis | Arcep |
+| Débit mesuré | 20 % | 300 Mb/s ou plus (un quart des tests Arcep) | Arcep |
+| Antennes 5G rapide (3500 MHz) à moins d'1 km | 10 % | 10 antennes ou plus | ANFR |
+| Distance à l'antenne la plus proche | 10 % | au pied de l'antenne (0 à 3 km ou plus) | ANFR |
+
+Les seuils sont fixes : un opérateur n'est pas noté par rapport aux trois autres. Un score proche de 100 veut donc dire un réseau vraiment excellent, pas seulement « le meilleur des quatre ».
 
 /!\ Un détail important : l'Arcep n'a fait des tests que dans 1 647 communes (mesures 2026). Quand il y a peu de tests près de l'adresse, on ne leur fait pas aveuglément confiance : on les mélange avec la moyenne générale, et plus il y a de tests, plus le local pèse. Sans ça, un seul test raté pouvait suffire à faire perdre un opérateur.
 

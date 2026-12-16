@@ -7,6 +7,11 @@ from pipeline.couverture import couverture_autour
 POINTS_COUVERTURE = {"Très bonne couverture": 1, "Bonne couverture": 0.66, "Couverture limitée": 0.33}
 POIDS = {"note_couverture": 0.3, "note_reussite": 0.3, "note_debit": 0.2,
          "note_5g": 0.1, "note_proximite": 0.1}
+# Les seuils de la note maximale : fixes, pour qu'un opérateur ne soit pas noté par rapport aux 3 autres
+# (sinon le premier avait presque toujours 100 sur ces critères, même avec un réseau moyen)
+DEBIT_MAX = 300       # Mb/s : un quart des tests Arcep dépassent ce débit (la moitié dépasse 150)
+ANTENNES_5G_MAX = 10  # antennes 5G 3,5 GHz à moins d'1 km
+DISTANCE_ZERO = 3     # km : la note de distance vaut 1 au pied de l'antenne et 0 à 3 km ou plus
 
 
 def score_adresse(adresse, sites, mesures):
@@ -23,9 +28,9 @@ def score_adresse(adresse, sites, mesures):
     # 2) Chaque critère devient une note entre 0 et 1
     tableau["note_couverture"] = tableau["couverture_4g"].map(POINTS_COUVERTURE).fillna(0)
     tableau["note_reussite"] = tableau["taux_ajuste"] / 100
-    tableau["note_debit"] = tableau["debit_ajuste"] / tableau["debit_ajuste"].max()
-    tableau["note_5g"] = (tableau["nb_sites_5g_3500"] / tableau["nb_sites_5g_3500"].max()).fillna(0)
-    tableau["note_proximite"] = (tableau["plus_proche_km"].min() / tableau["plus_proche_km"]).fillna(1)
+    tableau["note_debit"] = (tableau["debit_ajuste"] / DEBIT_MAX).clip(upper=1).fillna(0)
+    tableau["note_5g"] = (tableau["nb_sites_5g_3500"] / ANTENNES_5G_MAX).clip(upper=1)
+    tableau["note_proximite"] = (1 - tableau["plus_proche_km"] / DISTANCE_ZERO).clip(lower=0).fillna(0)
 
     # 3) Score = moyenne pondérée des notes
     tableau["score"] = sum(poids * tableau[note] for note, poids in POIDS.items()).round(2)
