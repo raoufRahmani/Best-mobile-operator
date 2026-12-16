@@ -61,6 +61,10 @@
         </div>
         <ul class="suggestions" id="suggestions" role="listbox" aria-label="Suggestions d'adresses"></ul>
       </form>
+      <div class="chargement" id="chargement" hidden role="status">
+        <span class="signal-anime" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span id="etape-chargement">Recherche du signal…</span>
+      </div>
       <p class="erreur" id="erreur" role="alert"></p>
 
       <div class="exemples" id="exemples">
@@ -96,10 +100,6 @@
 </section>
 
 <!-- ============ Chargement ============ -->
-<div class="chargement" id="chargement" hidden role="status">
-  <span class="signal-anime" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  Recherche du signal…
-</div>
 
 <!-- ============ Résultats ============ -->
 <div id="resultats" hidden>

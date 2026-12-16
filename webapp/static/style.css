@@ -150,7 +150,9 @@ nav .bouton-nav { display: flex; align-items: center; gap: 8px; white-space: now
 .preuves dd { font-family: var(--chiffre); font-size: 1.7rem; font-weight: 700; color: var(--blanc); letter-spacing: -.02em; margin-top: 4px; }
 
 /* ---------- Chargement ---------- */
-.chargement { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 56px 0; color: var(--doux); }
+/* Sous la barre d'adresse, à la place de la ligne d'erreur (vide pendant le calcul) : la page ne bouge pas */
+.chargement { display: flex; align-items: center; gap: 12px; min-height: 1.6em; margin-top: 12px; font-size: .95rem; color: var(--texte); }
+.chargement:not([hidden]) + .erreur { display: none; }
 .chargement[hidden] { display: none; }
 .signal-anime { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
 .signal-anime i { width: 4px; border-radius: 2px; background: var(--vert); animation: barre 1.2s infinite; }

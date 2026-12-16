@@ -77,6 +77,18 @@ if (adresseLien) { champ.value = adresseLien; setTimeout(lancer); }
 
 
 // ---------- 2) Appel à l'API ----------
+// Les étapes affichées pendant le calcul (une toutes les 0,5 s) : le calcul ne prend que quelques
+// millisecondes, on laisse ce petit temps pour que l'utilisateur voie ce qui est fait
+const ETAPES = ["Localisation de l'adresse…", "Recherche des antennes autour…",
+                "Lecture des tests Arcep…", "Calcul du score…"];
+const attendre = (ms) => new Promise((ok) => setTimeout(ok, ms));
+async function montrerEtapes() {
+  for (const etape of ETAPES) {
+    $("etape-chargement").textContent = etape;
+    await attendre(500);
+  }
+}
+
 async function lancer() {
   const adresse = champ.value.trim();
   if (!adresse) return;
@@ -85,7 +97,8 @@ async function lancer() {
   $("chargement").hidden = false;
 
   try {
-    const reponse = await fetch(`/api/score?adresse=${encodeURIComponent(adresse)}`);
+    // La réponse du serveur et les étapes en même temps : on attend que les deux soient finies
+    const [reponse] = await Promise.all([fetch(`/api/score?adresse=${encodeURIComponent(adresse)}`), montrerEtapes()]);
     const data = await reponse.json();
     if (!reponse.ok) throw new Error(data.erreur);
     history.replaceState(null, "", `?adresse=${encodeURIComponent(adresse)}`);  // lien partageable
