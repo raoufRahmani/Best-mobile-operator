@@ -10,6 +10,18 @@ const $ = (id) => document.getElementById(id);
 const champ = $("adresse"), liste = $("suggestions");
 let carte = null, couches = {};
 
+// ---------- Mode sombre / clair : le bouton de l'en-tête, le choix est gardé dans le navigateur ----------
+const racine = document.documentElement, boutonTheme = $("bouton-theme");
+function afficherTheme() {
+  boutonTheme.setAttribute("aria-label", racine.dataset.theme === "clair" ? "Passer en mode sombre" : "Passer en mode clair");
+}
+boutonTheme.addEventListener("click", () => {
+  if (racine.dataset.theme === "clair") delete racine.dataset.theme; else racine.dataset.theme = "clair";
+  localStorage.setItem("theme", racine.dataset.theme || "sombre");
+  afficherTheme();
+});
+afficherTheme();
+
 // Pour afficher du texte venant de l'API sans risque dans du HTML
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const nombre = (v, unite) => (v === null ? "—" : `${Math.round(v)} ${unite}`);

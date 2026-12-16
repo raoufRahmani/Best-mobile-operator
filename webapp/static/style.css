@@ -44,6 +44,17 @@
 [data-theme="clair"] .leaflet-control-attribution { background: rgba(255, 255, 255, .8) !important; }
 body { transition: background-color .3s, color .3s; }
 
+/* Le bouton : un interrupteur soleil | lune ; une pastille verte glisse sous le mode actif */
+.bouton-theme { position: relative; display: flex; align-items: center; height: 44px; padding: 5px; border-radius: 99px; background: var(--carte); border: 1px solid var(--trait-fort); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .25); }
+.bouton-theme:hover { border-color: var(--vert); }
+.bouton-theme svg { position: relative; z-index: 1; box-sizing: content-box; padding: 8px; color: var(--doux); transition: color .3s; }
+.bouton-theme .ico-lune { color: #052E14; }                    /* sombre : la lune est le mode actif */
+[data-theme="clair"] .bouton-theme .ico-soleil { color: #052E14; }
+[data-theme="clair"] .bouton-theme .ico-lune { color: var(--doux); }
+.curseur-theme { position: absolute; top: 5px; left: 5px; width: 32px; height: 32px; border-radius: 50%; translate: 32px 0;
+  background: var(--vert); box-shadow: 0 0 14px rgba(34, 197, 94, .5); transition: translate .35s cubic-bezier(.34, 1.4, .64, 1); }
+[data-theme="clair"] .curseur-theme { translate: 0 0; }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { font-family: var(--corps); font-size: 16px; line-height: 1.6; color: var(--texte); background: var(--fond); -webkit-font-smoothing: antialiased; }
