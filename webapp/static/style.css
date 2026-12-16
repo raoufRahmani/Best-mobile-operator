@@ -14,7 +14,7 @@
   --vert: #22C55E; --vert-clair: #4ADE80; --vert-voile: rgba(34, 197, 94, .12);
   --erreur: #F87171;
   /* Les 5 critères du score : mêmes couleurs partout (téléphones, légende, méthode) */
-  --c-couverture: #22C55E; --c-reussite: #38BDF8; --c-debit: #818CF8; --c-5g: #F472B6; --c-proximite: #FACC15;
+  --c-couverture: #6366F1; --c-reussite: #8B5CF6; --c-debit: #D946EF; --c-5g: #F472B6; --c-proximite: #FBBF24;
   /* Polices */
   --titre: "Space Grotesk", system-ui, sans-serif;
   --corps: Inter, system-ui, sans-serif;
