@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-<!-- Le thème choisi la dernière fois, appliqué avant l'affichage (sinon la page clignote en sombre) -->
-<script>if (localStorage.getItem("theme") === "clair") document.documentElement.dataset.theme = "clair";</script>
+<!-- Le thème (lien …/?theme=clair, sinon le choix de la dernière fois), appliqué avant l'affichage pour éviter un clignotement -->
+<script>if ((new URLSearchParams(location.search).get("theme") || localStorage.getItem("theme")) === "clair") document.documentElement.dataset.theme = "clair";</script>
 </head>
 <body>
 
