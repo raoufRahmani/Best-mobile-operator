@@ -110,7 +110,7 @@ function afficher(data) {
     debit: Math.max(...ops.map((o) => o.debit ?? 0)) || 1,
     proche: Math.min(...ops.map((o) => o.plus_proche_m ?? Infinity)),
   };
-  $("telephones").innerHTML = ops.map((op, i) => carteOperateur(op, i, max)).join("");
+  $("telephones").innerHTML = ops.map((op, i) => carteOperateur(op, i, max, ops)).join("");
   verdict(data);
 
   radar(data);
@@ -128,15 +128,30 @@ function verdict(data) {
   const moinsCher = data.moins_cher
     ? `Même réseau, moins cher : <b>${esc(data.moins_cher)}</b>`
     : "Free est déjà l'un des opérateurs les moins chers";
-  $("lieu").innerHTML = `${esc(data.adresse)} · ${moinsCher}`;
+  $("lieu").innerHTML = `${esc(data.adresse)} · ${moinsCher}${egalite(data.operateurs)}`;
 
   // Le logo du gagnant, à côté du titre
   $("logo-gagnant").innerHTML = `<span class="logo-tuile" data-op="${data.gagnant}" style="--c:${COULEURS_LOGO[data.gagnant]}">
     <img src="/static/logos/${LOGOS[data.gagnant]}.svg" alt=""></span>`;
 }
 
+// Plusieurs opérateurs au même score que le premier : on le dit, et on dit ce qui les a départagés
+// (même règle que score.py : les tests réussis, puis le débit)
+function egalite(ops) {
+  const [premier, ...autres] = ops.filter((o) => o.score === ops[0].score);
+  if (!autres.length) return "";
+  const noms = autres.map((o) => esc(o.nom));
+  const liste = noms.length > 1 ? `${noms.slice(0, -1).join(", ")} et ${noms.at(-1)}` : noms[0];
+  const parTests = autres.every((o) => Math.round(o.taux ?? 0) < Math.round(premier.taux ?? 0));
+  return `<br>Égalité à ${premier.score}/100 avec ${liste} : ${esc(premier.nom)} passe devant grâce à
+    ${parTests ? "plus de tests réussis" : "un meilleur débit mesuré"}.`;
+}
+
 // Une carte = un opérateur : score, détail du score, mesures comparées au meilleur des 4
-function carteOperateur(op, i, max) {
+function carteOperateur(op, i, max, ops) {
+  // Le rang : 1 + le nombre d'opérateurs qui ont un meilleur score ; « ex aequo » si un autre a le même
+  const rang = 1 + ops.filter((o) => o.score > op.score).length;
+  const exAequo = ops.filter((o) => o.score === op.score).length > 1;
   const barres = op.score >= 80 ? 4 : op.score >= 65 ? 3 : op.score >= 50 ? 2 : 1;
   const signal = [30, 55, 80, 100]
     .map((h, b) => `<i class="${b < barres ? "" : "off"}" style="height:${h}%"></i>`).join("");
@@ -151,7 +166,7 @@ function carteOperateur(op, i, max) {
       <h3 class="op-nom"><span class="op-logo" data-op="${op.nom}"><img src="/static/logos/${LOGOS[op.nom]}.svg" alt=""></span>${op.nom}</h3>
       <span class="op-reseau">${op.nb_sites_5g > 0 ? "5G" : "4G"}<span class="signal" aria-hidden="true">${signal}</span></span>
     </div>
-    <div class="op-rang">${i === 0 ? "1er" : `${i + 1}e`} sur 4</div>
+    <div class="op-rang">${rang === 1 ? "1er" : `${rang}e`}${exAequo ? " ex aequo" : ""} sur 4</div>
     <div class="compteur"><b>${op.score}</b><span>/ 100</span></div>
     ${jauge(op.points)}
     <div class="mesures">
