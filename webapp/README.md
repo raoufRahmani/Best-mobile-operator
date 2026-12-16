@@ -10,7 +10,9 @@ Lit les fichiers préparés par le pipeline (`data/`) et les relit tout seul qua
 | `antennes_proches.py` | Antennes à moins d'1 km, tests Arcep à moins de 2 km (lissés avec la moyenne nationale) |
 | `score.py` | Combine tout en un score sur 100 et un verdict |
 | `templates/index.html` | La page |
-| `static/style.css`, `static/app.js` | Le design et l'interactivité (carte Leaflet) |
+| `static/style.css`, `static/app.js` | Le design (mode sombre ou clair, au choix avec le bouton soleil / lune) et l'interactivité (carte Leaflet) |
+
+Liens directs : `/?adresse=8 rue du Port, Nanterre` lance la recherche tout de suite, `/?theme=clair` ouvre la page en mode clair (les deux se combinent avec `&`).
 
 ## Lancement
 
