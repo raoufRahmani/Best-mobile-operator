@@ -148,7 +148,7 @@ function carteOperateur(op, i, max) {
   <article class="op-carte ${i === 0 ? "gagnant" : ""}" style="--c:${COULEURS[op.nom]}">
     ${i === 0 ? '<span class="badge">Le meilleur ici</span>' : ""}
     <div class="op-haut">
-      <h3 class="op-nom">${op.nom}</h3>
+      <h3 class="op-nom"><span class="op-logo" data-op="${op.nom}"><img src="/static/logos/${LOGOS[op.nom]}.svg" alt=""></span>${op.nom}</h3>
       <span class="op-reseau">${op.nb_sites_5g > 0 ? "5G" : "4G"}<span class="signal" aria-hidden="true">${signal}</span></span>
     </div>
     <div class="op-rang">${i === 0 ? "1er" : `${i + 1}e`} sur 4</div>
