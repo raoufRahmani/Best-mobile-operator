@@ -46,8 +46,15 @@ champ.addEventListener("input", () => {
   }, 250);  // on attend que l'utilisateur arrête de taper
 });
 
+// Choisir une suggestion remplit seulement le champ : le calcul part au clic sur « Comparer »
+const boutonComparer = $("form").querySelector("button[type=submit]");
+function remplir(adresse) {
+  champ.value = adresse;
+  montrerSuggestions([]);
+  boutonComparer.focus();   // le bouton est prêt : Entrée ou un clic lance le calcul
+}
 liste.addEventListener("mousedown", (e) => {
-  if (e.target.tagName === "LI") { champ.value = e.target.textContent; lancer(); }
+  if (e.target.tagName === "LI") { e.preventDefault(); remplir(e.target.textContent); }
 });
 
 // Flèches haut/bas pour choisir une suggestion au clavier, Échap pour fermer
@@ -65,9 +72,9 @@ champ.addEventListener("keydown", (e) => {
 champ.addEventListener("blur", () => setTimeout(() => montrerSuggestions([]), 150));
 $("form").addEventListener("submit", (e) => { e.preventDefault(); lancer(); });
 
-// Les exemples sous le champ : un clic = une recherche
+// Les exemples sous le champ : un clic remplit le champ, comme une suggestion
 $("exemples").addEventListener("click", (e) => {
-  if (e.target.dataset.adresse) { champ.value = e.target.dataset.adresse; lancer(); }
+  if (e.target.dataset.adresse) remplir(e.target.dataset.adresse);
 });
 
 
