@@ -9,3 +9,4 @@ data/*.tmp*
 CLAUDE.md
 *.ipynb
 DICTIONNAIRE_DONNEES.md
+.impeccable/
