@@ -20,7 +20,29 @@
   --corps: Inter, system-ui, sans-serif;
   --chiffre: "JetBrains Mono", ui-monospace, monospace;
   --rayon: 18px;
+  color-scheme: dark;
 }
+
+/* ---------- Mode clair : on change les mêmes variables ---------- */
+:root[data-theme="clair"] {
+  --fond: #F8FAFC; --fond-2: #EEF2F7; --carte: #FFFFFF; --carte-2: #FFFFFF;
+  --trait: rgba(15, 23, 42, .10); --trait-fort: rgba(15, 23, 42, .18);
+  --blanc: #0F172A; --texte: #334155; --doux: #5B6577;
+  --vert: #16A34A; --vert-clair: #15803D; --vert-voile: rgba(22, 163, 74, .10);
+  --erreur: #DC2626;
+  color-scheme: light;
+}
+/* Les quelques fonds écrits « en dur » pour le mode sombre */
+[data-theme="clair"] .entete-site { background: rgba(248, 250, 252, .8); }
+[data-theme="clair"] .pastille, [data-theme="clair"] .exemples button, [data-theme="clair"] .preuves { background: #fff; }
+[data-theme="clair"] .blip { background: rgba(255, 255, 255, .92); }
+[data-theme="clair"] .etiquette { color: var(--vert-clair); }
+[data-theme="clair"] .degrade { background-image: linear-gradient(90deg, #15803D, #0369A1); }
+[data-theme="clair"] .logo-tuile { border: 1px solid var(--trait); }
+[data-theme="clair"] .suggestions { box-shadow: 0 24px 50px -16px rgba(15, 23, 42, .25); }
+[data-theme="clair"] #carte { box-shadow: 0 30px 60px -36px rgba(15, 23, 42, .35); }
+[data-theme="clair"] .leaflet-control-attribution { background: rgba(255, 255, 255, .8) !important; }
+body { transition: background-color .3s, color .3s; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
