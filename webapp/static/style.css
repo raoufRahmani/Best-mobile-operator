@@ -10,8 +10,8 @@
   --trait: rgba(148, 163, 184, .14); --trait-fort: rgba(148, 163, 184, .28);
   /* Texte */
   --blanc: #F8FAFC; --texte: #CBD5E1; --doux: #94A3B8;
-  /* Accent : le vert « connecté » */
-  --accent: #22C55E; --accent-clair: #4ADE80; --accent-voile: rgba(34, 197, 94, .12);
+  /* Accent : le bleu « réseau » */
+  --accent: #3B82F6; --accent-clair: #60A5FA; --accent-voile: rgba(59, 130, 246, .14);
   --erreur: #F87171;
   /* Les 5 critères du score : mêmes couleurs partout (téléphones, légende, méthode) */
   --c-couverture: #6366F1; --c-reussite: #8B5CF6; --c-debit: #D946EF; --c-5g: #F472B6; --c-proximite: #FBBF24;
@@ -28,7 +28,7 @@
   --fond: #F8FAFC; --fond-2: #EEF2F7; --carte: #FFFFFF; --carte-2: #FFFFFF;
   --trait: rgba(15, 23, 42, .10); --trait-fort: rgba(15, 23, 42, .18);
   --blanc: #0F172A; --texte: #334155; --doux: #5B6577;
-  --accent: #16A34A; --accent-clair: #15803D; --accent-voile: rgba(22, 163, 74, .10);
+  --accent: #2563EB; --accent-clair: #1D4ED8; --accent-voile: rgba(37, 99, 235, .10);
   --erreur: #DC2626;
   color-scheme: light;
 }
@@ -37,19 +37,19 @@
 [data-theme="clair"] .pastille, [data-theme="clair"] .exemples button, [data-theme="clair"] .preuves { background: #fff; }
 [data-theme="clair"] .blip { background: rgba(255, 255, 255, .92); }
 [data-theme="clair"] .etiquette { color: var(--accent-clair); }
-[data-theme="clair"] .degrade { background-image: linear-gradient(90deg, #15803D, #0369A1); }
+[data-theme="clair"] .degrade { background-image: linear-gradient(90deg, #1D4ED8, #4F46E5); }
 [data-theme="clair"] .logo-tuile { border: 1px solid var(--trait); }
 [data-theme="clair"] .suggestions { box-shadow: 0 24px 50px -16px rgba(15, 23, 42, .25); }
 [data-theme="clair"] #carte { box-shadow: 0 30px 60px -36px rgba(15, 23, 42, .35); }
 [data-theme="clair"] .leaflet-control-attribution { background: rgba(255, 255, 255, .8) !important; }
 body { transition: background-color .3s, color .3s; }
 
-/* Le bouton : un interrupteur soleil | lune ; une pastille verte glisse sous le mode actif */
+/* Le bouton : un interrupteur soleil | lune ; une pastille bleue glisse sous le mode actif */
 .bouton-theme { position: relative; display: flex; align-items: center; height: 44px; padding: 5px; border-radius: 99px; background: var(--carte); border: 1px solid var(--trait-fort); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .25); }
 .bouton-theme:hover { border-color: var(--accent); }
 .bouton-theme svg { position: relative; z-index: 1; box-sizing: content-box; padding: 8px; color: var(--doux); transition: color .3s; }
-.bouton-theme .ico-lune { color: #052E14; }                    /* sombre : la lune est le mode actif */
-[data-theme="clair"] .bouton-theme .ico-soleil { color: #052E14; }
+.bouton-theme .ico-lune { color: #FFFFFF; }                    /* sombre : la lune est le mode actif */
+[data-theme="clair"] .bouton-theme .ico-soleil { color: #FFFFFF; }
 [data-theme="clair"] .bouton-theme .ico-lune { color: var(--doux); }
 .curseur-theme { position: absolute; top: 5px; left: 5px; width: 32px; height: 32px; border-radius: 50%; translate: 32px 0;
   background: var(--accent); box-shadow: 0 0 14px rgba(34, 197, 94, .5); transition: translate .35s cubic-bezier(.34, 1.4, .64, 1); }
@@ -96,7 +96,7 @@ nav .bouton-nav { display: flex; align-items: center; gap: 8px; white-space: now
 .pastille i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-voile), 0 0 12px var(--accent); }
 .hero h1 { font-size: clamp(2.4rem, 4.2vw, 3.5rem); font-weight: 700; }
 .hero h1 .sous-titre { display: block; margin-top: .7em; font-size: .52em; line-height: 1.15; }   /* 2e ligne du titre, plus petite */
-.degrade { background: linear-gradient(90deg, var(--accent-clair), #38BDF8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.degrade { background: linear-gradient(90deg, var(--accent-clair), #A5B4FC); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .chapo { font-size: 1.12rem; color: var(--texte); max-width: 560px; margin-top: 28px; }
 
 /* Recherche : label visible, champ + bouton */
@@ -109,7 +109,7 @@ nav .bouton-nav { display: flex; align-items: center; gap: 8px; white-space: now
 .icone-champ { flex: none; margin-left: 10px; color: var(--doux); }
 .champ input { flex: 1; min-width: 0; height: 46px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 1rem; color: var(--blanc); }
 .champ input::placeholder { color: #64748B; }
-.champ button { flex: none; height: 48px; padding: 0 22px; border: 0; border-radius: 11px; font-weight: 600; color: #052E14; background: var(--accent); transition: background .2s, transform .15s; }
+.champ button { flex: none; height: 48px; padding: 0 22px; border: 0; border-radius: 11px; font-weight: 600; color: #FFFFFF; background: var(--accent); transition: background .2s, transform .15s; }
 .champ button:hover { background: var(--accent-clair); }
 .champ button:active { transform: scale(.97); }
 .suggestions { position: absolute; z-index: 10; left: 0; right: 0; top: calc(100% + 8px); list-style: none; overflow: hidden; border-radius: 14px; background: var(--carte-2); border: 1px solid var(--trait-fort); box-shadow: 0 24px 50px -10px rgba(0, 0, 0, .6); }
@@ -181,7 +181,7 @@ nav .bouton-nav { display: flex; align-items: center; gap: 8px; white-space: now
 .op-carte { position: relative; padding: 22px; border-radius: var(--rayon); background: var(--carte); border: 1px solid var(--trait); transition: translate .25s, border-color .25s; }
 .op-carte:hover { translate: 0 -3px; border-color: var(--trait-fort); }
 .op-carte.gagnant { border-color: rgba(34, 197, 94, .55); box-shadow: 0 30px 60px -30px rgba(34, 197, 94, .45); }
-.badge { position: absolute; top: -12px; right: 18px; font-size: .75rem; font-weight: 600; color: #052E14; padding: 4px 11px; border-radius: 99px; background: var(--accent); }
+.badge { position: absolute; top: -12px; right: 18px; font-size: .75rem; font-weight: 600; color: #FFFFFF; padding: 4px 11px; border-radius: 99px; background: var(--accent); }
 .op-haut { display: flex; justify-content: space-between; align-items: center; }
 .op-nom { display: flex; align-items: center; gap: 10px; font-family: var(--titre); font-size: 1.2rem; font-weight: 600; color: var(--blanc); }
 /* Le petit logo de l'opérateur devant son nom, avec un léger halo de sa couleur */
