@@ -1,5 +1,7 @@
 # Quel opérateur chez moi ?
 
+[![CI](https://github.com/raoufRahmani/Best-mobile-operator/actions/workflows/ci.yml/badge.svg)](https://github.com/raoufRahmani/Best-mobile-operator/actions/workflows/ci.yml)
+
 On rentre une adresse, l'appli retourne quel opérateur mobile capte le mieux à cet endroit parmi Orange, SFR, Bouygues Telecom ou Free.
 
 **Le problème** : quand on déménage ou qu'on change de forfait, il est difficile de savoir quel réseau choisir, car chaque opérateur met en avant le sien. Des données publiques permettent de les comparer, mais elles sont dispersées entre plusieurs sites et difficiles à lire. L'appli les réunit et donne un verdict clair, adresse par adresse.
