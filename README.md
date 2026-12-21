@@ -22,7 +22,8 @@ Elle ne se base pas sur la pub des opérateurs, mais sur des données publiques 
 4. [Les données](#les-données)
 5. [L'architecture](#larchitecture)
 6. [Périmètre](#périmètre)
-7. [Auteurs](#auteurs)
+7. [Licence](#licence)
+8. [Auteurs](#auteurs)
 
 ---
 
@@ -37,6 +38,8 @@ Elle ne se base pas sur la pub des opérateurs, mais sur des données publiques 
 | Windows | **Git Bash** (installé avec [Git](https://git-scm.com)), pas PowerShell | Dans PowerShell, une fois : `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` |
 | Mac | Terminal | `curl -LsSf https://astral.sh/uv/install.sh \| sh` (ou `brew install uv`) |
 | Linux (Ubuntu, Debian) | Terminal | `curl -LsSf https://astral.sh/uv/install.sh \| sh`, et `sudo apt install git curl unzip` |
+
+**Puis lancer l'appli :**
 
 ```bash
 git clone https://github.com/raoufRahmani/Best-mobile-operator.git
@@ -147,6 +150,13 @@ Toutes les données sont ouvertes. Le pipeline repère les nouvelles versions de
 - **Technologies** : la 4G est évaluée avec les cartes de couverture et les antennes, la 5G avec les antennes.
 - **Communes sans mesures Arcep** : le score s'appuie sur la moyenne nationale, les antennes et la couverture.
 - **Résultat** : une estimation à l'adresse, calculée à partir de données publiques.
+
+---
+
+## Licence
+
+- **Code** : licence MIT (voir [LICENSE](LICENSE)).
+- **Données** : ANFR, Arcep et IGN, publiées sous [Licence Ouverte (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Les fichiers de `data/` en sont des versions préparées.
 
 ---
 
