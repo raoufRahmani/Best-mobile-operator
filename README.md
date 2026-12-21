@@ -13,7 +13,7 @@ Elle ne se base pas sur la pub des opérateurs, mais sur des données publiques 
 ## Table des matières
 
 1. [Lancer l'appli](#lancer-lappli)
-   - [Sans Docker](#a-sans-docker)
+   - [En ligne de commande (bash)](#a-en-ligne-de-commande-bash)
    - [Avec Docker](#b-avec-docker)
 2. [Tests, CI/CD et supervision](#tests-cicd-et-supervision)
 3. [Comment ça marche](#comment-ça-marche)
@@ -26,7 +26,7 @@ Elle ne se base pas sur la pub des opérateurs, mais sur des données publiques 
 
 ## Lancer l'appli
 
-### A. Sans Docker
+### A. En ligne de commande (bash)
 
 /!\ AVANT il faut Git et **[uv](https://docs.astral.sh/uv/)**, l'outil qui gère l'environnement Python du projet. Pas besoin d'installer Python car uv télécharge lui-même Python 3.14 s'il manque.
 
