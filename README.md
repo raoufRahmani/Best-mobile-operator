@@ -104,7 +104,7 @@ Les seuils sont fixes : un opérateur n'est pas noté par rapport aux trois autr
 
 ## Les données
 
-Toutes les données sont ouvertes, et elles sont récupérées automatiquement via l'API de [data.gouv.fr](https://www.data.gouv.fr) :
+Toutes les données sont ouvertes. Le pipeline repère les nouvelles versions des antennes et des mesures avec l'API de [data.gouv.fr](https://www.data.gouv.fr), et celles des cartes de couverture sur le [site de l'Arcep](https://data.arcep.fr). Les adresses sont converties en direct par l'API de l'IGN.
 
 | Source | Contenu | Mise à jour |
 |---|---|---|
