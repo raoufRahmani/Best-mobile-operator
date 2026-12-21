@@ -2,6 +2,8 @@
 
 On rentre une adresse, l'appli retourne quel opérateur mobile capte le mieux à cet endroit parmi Orange, SFR, Bouygues Telecom ou Free.
 
+**Le problème** : quand on déménage ou qu'on change de forfait, il est difficile de savoir quel réseau choisir, car chaque opérateur met en avant le sien. Des données publiques permettent de les comparer, mais elles sont dispersées entre plusieurs sites et difficiles à lire. L'appli les réunit et donne un verdict clair, adresse par adresse.
+
 Elle ne se base pas sur la pub des opérateurs, mais sur des données publiques : les antennes déclarées à l'ANFR, les tests faits sur le terrain par l'Arcep, et les cartes de couverture officielles.
 
 > Dans le cadre d'un projet en cours d'Ingénierie du code, M2 MoSEF, Université Paris 1 Panthéon-Sorbonne.
