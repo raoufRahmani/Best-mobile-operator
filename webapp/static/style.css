@@ -80,7 +80,6 @@ h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); }
 nav { display: flex; align-items: center; gap: 8px; font-size: .92rem; }
 nav a { padding: 10px 14px; border-radius: 10px; color: var(--texte); transition: color .2s, background .2s; }
 nav a:hover { color: var(--blanc); background: rgba(148, 163, 184, .08); }
-nav .bouton-nav { display: flex; align-items: center; gap: 8px; white-space: nowrap; min-height: 44px; color: var(--blanc); border: 1px solid var(--trait-fort); }
 
 /* ---------- Bandeau ---------- */
 .hero { position: relative; overflow: hidden; padding: 44px 0 56px; }
@@ -273,8 +272,7 @@ footer a:hover { color: var(--accent-clair); }
   .preuves div:nth-child(n+3) { border-top: 1px solid var(--trait); }
 }
 @media (max-width: 640px) {
-  nav a:not(.bouton-nav), .texte-nav { display: none; }
-  nav .bouton-nav { padding: 0 13px; }
+  nav a { display: none; }
   .logo { font-size: .92rem; }
   .hero { padding: 64px 0 40px; }
   .champ { flex-wrap: wrap; }
